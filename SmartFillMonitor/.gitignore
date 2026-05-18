@@ -1,0 +1,58 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## Visual Studio
+.vs/
+*.dbmdl
+*.jfm
+*.cachefile
+*.pdb
+*.vspx
+*.scc
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+
+## NuGet
+*.nupkg
+**/packages/*
+*.nuget.props
+*.nuget.targets
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+
+## SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+## Logs
+/logs/
+*.log
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## .NET SDK local
+.dotnet/
+
+## Temp project files
+*_wpftmp*

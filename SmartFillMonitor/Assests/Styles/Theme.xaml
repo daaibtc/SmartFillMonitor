@@ -1,0 +1,260 @@
+﻿    <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:vm="clr-namespace:SmartFillMonitor.ViewModels"
+  xmlns:views="clr-namespace:SmartFillMonitor.Views">
+
+    <!--主应用程序背景色-->
+    <SolidColorBrush x:Key="AppBgDark" Color="#1E1E1E"/>
+    <!--面板背景色-->
+    <SolidColorBrush x:Key="AppBgPanel" Color="#252526"/>
+    <!--tab，header背景色-->
+    <SolidColorBrush x:Key="AppBgHeader" Color="#2D2D30"/>
+    <!--主按钮，选中导航，边框背景色-->
+    <SolidColorBrush x:Key="AppAccentColor" Color="#007acc"/>
+    <!--主要文字，标题颜色-->
+    <SolidColorBrush x:Key="AppTextMain" Color="#FFFFFF"/>
+    <!--次要文字，占位文本背景色-->
+    <SolidColorBrush x:Key="AppTextMuted" Color="#AAAAAA"/>
+    <!--显示成功，状态正常的背景色-->
+    <SolidColorBrush x:Key="AppSuccess" Color="#4CAF50"/>
+    <!--同于提示信息背景色-->
+    <SolidColorBrush x:Key="Appinfo" Color="#4CAF50"/>
+    <!--用于警告的背景色-->
+    <SolidColorBrush x:Key="AppWarning" Color="#FF9800"/>
+    <!--用于错误，危险的背景色-->
+    <SolidColorBrush x:Key="AppDanger" Color="#D50000"/>
+    <!--用于边框颜色，控件边框背景色-->
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#3E3E42"/>
+
+    <!--Navgation item Style:-->
+    <DataTemplate DataType="{x:Type vm:DashBoardViewModels}">
+        <views:DashBoardView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:AlarmViewModels}">
+        <views:AlarmView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:DataQueryViewModels}">
+        <views:DataQueryView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SettingViewModels}">
+        <views:SettingView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:LogsViewModels}">
+        <views:LogsView/>
+    </DataTemplate>
+
+    <!--指定该样式只能应用于 RadioButton 控件。-->
+    <Style x:Key="NavgationStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource AppTextMuted}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <!--设置边框粗细。只有左侧有 3 像素，上、右、下均为 0。这是为了做导航选中时的那个“左侧竖条”效果-->
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <!--默认状态下左侧竖条是透明的-->
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <!--设置文字与边缘的间距（左右 20，上下 15）-->
+        <Setter Property="Padding" Value="20,15"/>
+        <Setter Property="FontSize" Value="14"/>
+        <!--鼠标悬停时显示“手型”图标-->
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!--鼠标悬停-->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3E3E42"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <!--选中状态-->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Background" Value="#37373D"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <!--将原本透明的左侧边框（3 像素宽）显示出来-->
+                            <Setter Property="BorderBrush" Value="{StaticResource AppAccentColor}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OutiIneButton" TargetType="Button"   >
+        <Setter  Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AppBorderBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource AppTextMain}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                        <!--(内容显示器)-->
+                        <!--HorizontalAlignment="Center" / VerticalAlignment="Center"：确保文字始终在按钮正中央。-->
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Margin}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3E3E42"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+        <!--字体样式-->
+    <FontFamily x:Key="FontMono"> Consolas,Courier New</FontFamily>
+        
+    <!--BordStyle-->
+    <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AppBgDark}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AppBorderBrush}"/>
+        <!--边框大小-->
+        <Setter Property="BorderThickness" Value="1"/>
+        <!--边框圆角-->
+        <Setter Property="CornerRadius" Value="4"/>
+
+        <Setter Property="Padding" Value="15"/>
+    </Style>
+
+    <!--Combox Style-->
+    <Style TargetType="ComboBox">
+        <Setter  Property="Background" Value="Black"/>
+        <Setter Property="BorderBrush" Value="Black"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    
+    <Style TargetType="Button">
+        <Setter  Property="Background" Value="{StaticResource AppAccentColor}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="12.8"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Margin}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="0.9"/>
+                        </Trigger>
+
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="TabItem" x:Key="AppTabItem">
+        <Setter Property="Foreground" Value="{StaticResource AppTextMuted}"/>
+        <Setter Property="Margin" Value="4,0,4,0"/>
+        <Setter Property="Padding" Value="12.6"/>
+        <Setter Property="MinWidth" Value="64"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Grid>
+                        <Border x:Name="Bd" BorderBrush="Transparent" Background="Transparent" BorderThickness="1,1,1,0" CornerRadius="6,6,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Left" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!--选中状态触发器-->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AppBgHeader}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AppAccentColor}"/>
+                            <Setter  Property="Foreground" Value="{StaticResource AppTextMain}"/>
+                        </Trigger>
+                        <!--禁用状态触发器-->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter  Property="Foreground" Value="#777777"/>
+                        </Trigger>
+                        
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#2E2E2E"/>
+                            <Setter  Property="Foreground" Value="{StaticResource AppTextMain}"/>
+                        </Trigger>
+                        
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+    
+    
+    <Style TargetType="TabControl" x:Key="AppTabControlStyle">
+        <Setter Property="Background" Value="{StaticResource AppBgPanel}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AppBorderBrush}"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource AppTabItem}"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Padding="6,6,6,0">
+                            <StackPanel x:Name="HeaderPanel" IsItemsHost="True" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left"/>
+
+
+                        </Border>
+                        <Border Grid.Row="1" Background="{StaticResource AppBgDark}" BorderBrush="{StaticResource AppBorderBrush}" BorderThickness="1" CornerRadius="0,6,6,6" Margin="0,8,8,8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="8"/> 
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AppButtonStyle" TargetType="Button">
+        <Setter  Property="Background" Value="{StaticResource AppAccentColor}"/>
+        <Setter Property="Padding" Value="12.8"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                        <!--(内容显示器)-->
+                        <!--HorizontalAlignment="Center" / VerticalAlignment="Center"：确保文字始终在按钮正中央。-->
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Margin}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="0.9"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+</ResourceDictionary>
