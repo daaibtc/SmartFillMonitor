@@ -1,6 +1,6 @@
 ﻿# SmartFillMonitor — 智能灌装生产线监控系统
 
-> 基于 WPF .NET 8 + Modbus RTU 的桌面端工业上位机 | 实时采集 · 报警管理 · 数据追溯 · 26 个单元测试全部通过
+> 基于 WPF .NET 8 + Modbus RTU 的桌面端工业上位机 | 实时采集 · 报警管理 · 数据追溯
 
 ---
 
