@@ -19,9 +19,6 @@
 | 通信 | Modbus RTU（NModbus4 + SerialPort） |
 | 日志 | Serilog 四通道（文件滚动 / SQLite / 控制台 / WPF 控件） |
 | 导出 | CsvHelper |
-| 测试 | MSTest + 26 个自动化用例 |
-
-## 系统架构
 
 ```mermaid
 flowchart TD
@@ -54,10 +51,6 @@ cd SmartFillMonitor/SmartFillMonitor
 dotnet restore
 dotnet build
 dotnet run
-
-# 运行测试
-dotnet test SmartFillMonitor.Tests/
-```
 
 首次启动默认账号：`admin` / `admin`
 
@@ -95,9 +88,7 @@ Views/          XAML 页面（LoginWindow、DashBoardView…）
 Service/        业务逻辑（PlcService、AlarmService、DataService…）
 Converters/     WPF 值转换器
 UserControls/   可复用 UI 控件
-SmartFillMonitor.Tests/  26 个自动化测试
-```
-
 ## License
 
 MIT
+
